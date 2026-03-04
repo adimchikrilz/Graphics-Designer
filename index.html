@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adimchi — Graphics Designer</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
   :root {
     --black: #0A0A0A;
@@ -122,7 +123,6 @@
   }
   .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
 
-  /* HERO RIGHT — PROFILE IMAGE */
   .hero-right { position: relative; overflow: hidden; }
   .hero-visual {
     position: absolute; inset: 0;
@@ -139,10 +139,6 @@
     z-index: 1;
   }
 
-  /* =============================================
-     HERO PROFILE IMAGE — replace src with your photo
-     e.g. src="assets/adimchi-hero.jpg"
-     ============================================= */
   .hero-profile-img {
     position: absolute; inset: 0;
     z-index: 2;
@@ -153,7 +149,6 @@
     object-position: center top;
     display: block;
   }
-  /* Gradient overlay so text/badge stays readable */
   .hero-profile-img::after {
     content: '';
     position: absolute; inset: 0;
@@ -199,10 +194,10 @@
     display: flex; flex-direction: column; gap: 32px;
     z-index: 10;
   }
-  .stat-item { text-align: right;}
+  .stat-item { text-align: right; }
   .stat-num {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.4rem; color: var(--accent); line-height: 1; 
+    font-size: 2.4rem; color: var(--accent); line-height: 1;
     font-weight: 500;
   }
   .stat-num span { color: var(--accent); }
@@ -252,7 +247,7 @@
   .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
   .skill-item { background: var(--gray); padding: 20px 24px; transition: background 0.2s; }
   .skill-item:hover { background: #333; }
-  .skill-icon { font-size: 1.4rem; margin-bottom: 10px; }
+  .skill-icon { font-size: 1.4rem; margin-bottom: 10px; color: var(--accent); }
   .skill-name { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; color: var(--white); }
   .skill-desc { font-size: 0.72rem; color: var(--mid); margin-top: 4px; line-height: 1.5; }
 
@@ -262,30 +257,18 @@
     position: relative; overflow: hidden;
     background: var(--gray);
   }
-
-  /* =============================================
-     ABOUT PROFILE IMAGE — replace src with your photo
-     e.g. src="assets/adimchi-about.jpg"
-     ============================================= */
   .about-photo {
     width: 100%; height: 100%;
     object-fit: cover;
     object-position: center top;
     display: block;
   }
-
   .about-frame-border {
     position: absolute;
     top: 16px; right: -16px;
     bottom: -16px; left: 16px;
     border: 1.5px solid var(--accent);
     z-index: -1;
-  }
-  .about-nysc-badge {
-    position: absolute; bottom: -20px; left: -20px;
-    background: var(--accent2); color: var(--black);
-    padding: 16px 20px; font-size: 0.7rem; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.5;
   }
 
   /* WORK */
@@ -332,16 +315,6 @@
   .work-card:nth-child(1) .work-card-inner,
   .work-card:nth-child(4) .work-card-inner { aspect-ratio: 16/9; }
 
-  /* =============================================
-     WORK CARD IMAGES — replace each src with your
-     design screenshots, e.g:
-     Card 1: src="assets/work-ebarcs.jpg"
-     Card 2: src="assets/work-social.jpg"
-     Card 3: src="assets/work-brand.jpg"
-     Card 4: src="assets/work-print.jpg"
-     Card 5: src="assets/work-ui.jpg"
-     Card 6: src="assets/work-motion.jpg"
-     ============================================= */
   .work-img {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
@@ -351,7 +324,6 @@
   }
   .work-card:hover .work-img { transform: scale(1.06); }
 
-  /* Fallback tinted background shown when no image is set */
   .work-img-wrap {
     position: absolute; inset: 0;
     overflow: hidden;
@@ -368,7 +340,6 @@
   .work-card:nth-child(5) .work-img-wrap::before { background: linear-gradient(135deg, #1a0a1a 0%, #300040 50%, #9B1DCA22 100%); }
   .work-card:nth-child(6) .work-img-wrap::before { background: linear-gradient(135deg, #0a1a1a 0%, #001a30 50%, #00B4D822 100%); }
 
-  /* Overlay on hover */
   .work-overlay {
     position: absolute; inset: 0;
     background: rgba(10,10,10,0.82);
@@ -394,7 +365,9 @@
     border-left: 2px solid var(--accent);
     background: rgba(255,77,28,0.06);
     font-size: 0.8rem; color: var(--mid); line-height: 1.7;
+    display: flex; align-items: center; gap: 14px;
   }
+  .work-note i { color: var(--accent); font-size: 1rem; flex-shrink: 0; }
   .work-note strong { color: var(--white); }
 
   /* SERVICES */
@@ -411,7 +384,7 @@
   }
   .service-card:hover { transform: translateY(-4px); border-top-color: var(--accent); }
   .service-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(10,10,10,0.06); position: absolute; top: 16px; right: 24px; line-height: 1; }
-  .service-icon { font-size: 2rem; margin-bottom: 24px; display: block; }
+  .service-icon { font-size: 1.8rem; margin-bottom: 24px; display: block; color: var(--accent); }
   .service-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; color: var(--black); margin-bottom: 12px; line-height: 1; }
   .service-desc { font-size: 0.85rem; line-height: 1.75; color: #555; margin-bottom: 28px; }
   .service-tools { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -427,7 +400,7 @@
   .contact-links { display: flex; flex-direction: column; gap: 16px; }
   .contact-link { display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.08); transition: border-color 0.2s, background 0.2s; color: var(--white); }
   .contact-link:hover { border-color: var(--accent); background: rgba(255,77,28,0.05); }
-  .contact-link-icon { font-size: 1.1rem; width: 24px; text-align: center; }
+  .contact-link-icon { font-size: 1.1rem; width: 24px; text-align: center; color: var(--accent); }
   .contact-link-text { font-size: 0.85rem; color: var(--mid); flex: 1; }
   .contact-link-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .contact-link-arrow { font-size: 0.8rem; opacity: 0.4; }
@@ -439,7 +412,7 @@
   .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent); }
   .form-textarea { resize: none; height: 130px; }
   .form-select option { background: var(--gray); }
-  .form-submit { background: var(--accent); color: var(--white); border: none; padding: 16px 40px; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: none; transition: transform 0.2s, box-shadow 0.2s; align-self: flex-start; }
+  .form-submit { background: var(--accent); color: var(--white); border: none; padding: 16px 40px; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: none; transition: transform 0.2s, box-shadow 0.2s; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; }
   .form-submit:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent2); }
 
   footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 32px 48px; display: flex; align-items: center; justify-content: space-between; }
@@ -497,8 +470,8 @@
       I design <strong>brands that speak</strong> before words do. From fintech identity systems to social media campaigns — I craft visuals that people remember, trust, and act on.
     </p>
     <div class="hero-cta">
-      <a href="#work" class="btn-primary">See My Work →</a>
-      <a href="#contact" class="btn-outline">Let's Talk</a>
+      <a href="#work" class="btn-primary">See My Work <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#contact" class="btn-outline">Let's Talk <i class="fa-solid fa-comment-dots"></i></a>
     </div>
     <div class="hero-scroll">
       <span class="scroll-line"></span>
@@ -509,19 +482,9 @@
   <div class="hero-right">
     <div class="hero-visual">
       <div class="hero-grid-pattern"></div>
-
-      <!--
-        =============================================
-        HERO PHOTO — YOUR MAIN PORTRAIT
-        Replace the src below with your image path.
-        Best size: tall portrait, at least 800×1000px
-        Example: src="assets/adimchi-hero.jpg"
-        =============================================
-      -->
       <div class="hero-profile-img">
         <img src="assets/img.png" alt="Adimchi — Graphics Designer" />
       </div>
-
       <div class="hero-badge">
         <div class="hero-badge-text">Available<br>for work<br>· Nigeria ·</div>
       </div>
@@ -577,22 +540,22 @@
     </p>
     <div class="skills-grid">
       <div class="skill-item">
-        <div class="skill-icon">🎨</div>
+        <div class="skill-icon"><i class="fa-solid fa-palette"></i></div>
         <div class="skill-name">Brand Identity</div>
         <div class="skill-desc">Logos, systems, guidelines that scale</div>
       </div>
       <div class="skill-item">
-        <div class="skill-icon">📱</div>
+        <div class="skill-icon"><i class="fa-solid fa-mobile-screen"></i></div>
         <div class="skill-name">Social Media</div>
         <div class="skill-desc">Creatives that stop the scroll</div>
       </div>
       <div class="skill-item">
-        <div class="skill-icon">🖨️</div>
+        <div class="skill-icon"><i class="fa-solid fa-print"></i></div>
         <div class="skill-name">Print Design</div>
         <div class="skill-desc">Flyers, banners, marketing collateral</div>
       </div>
       <div class="skill-item">
-        <div class="skill-icon">💻</div>
+        <div class="skill-icon"><i class="fa-solid fa-desktop"></i></div>
         <div class="skill-name">UI / Web</div>
         <div class="skill-desc">Interfaces with real dev understanding</div>
       </div>
@@ -601,23 +564,7 @@
 
   <div class="about-right fade-up">
     <div class="about-image-frame">
-      <!--
-        =============================================
-        ABOUT PHOTO — YOUR PORTRAIT
-        Replace the src below with your image path.
-        Best size: portrait, at least 600×800px
-        Example: src="assets/adimchi-about.jpg"
-        =============================================
-      -->
-      <img
-        class="about-photo"
-        src="assets/lgs.jpg"
-        alt="Adimchi Igwenagu — Graphics Designer"
-      />
-
-      <!-- <div class="about-nysc-badge">
-        NYSC<br>e-Barcs MFB<br>2024–2025
-      </div> -->
+      <img class="about-photo" src="assets/lgs.jpg" alt="Adimchi Igwenagu — Graphics Designer" />
     </div>
     <div class="about-frame-border"></div>
   </div>
@@ -638,8 +585,6 @@
 
   <div class="work-grid">
 
-    <!-- CARD 1 — e-Barcs Campaign -->
-    <!-- Replace src with: assets/work-ebarcs.jpg -->
     <div class="work-card fade-up">
       <div class="work-card-inner">
         <div class="work-img-wrap">
@@ -649,13 +594,11 @@
           <div class="work-cat">Fintech · Brand</div>
           <div class="work-title">e-Barcs MFB Campaign</div>
           <div class="work-sub">Digital marketing creatives & customer-facing materials for a microfinance bank</div>
-          <div class="work-arrow">→</div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </div>
     </div>
 
-    <!-- CARD 2 — Social Campaign -->
-    <!-- Replace src with: assets/work-social.jpg -->
     <div class="work-card fade-up">
       <div class="work-card-inner">
         <div class="work-img-wrap">
@@ -665,13 +608,11 @@
           <div class="work-cat">Social Media</div>
           <div class="work-title">Social Campaign Series</div>
           <div class="work-sub">Scroll-stopping Instagram & Facebook creatives for product launches</div>
-          <div class="work-arrow">→</div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </div>
     </div>
 
-    <!-- CARD 3 — Brand Identity -->
-    <!-- Replace src with: assets/work-brand.jpg -->
     <div class="work-card fade-up">
       <div class="work-card-inner">
         <div class="work-img-wrap">
@@ -681,13 +622,11 @@
           <div class="work-cat">Brand Identity</div>
           <div class="work-title">Logo & Brand System</div>
           <div class="work-sub">Full identity with logo, colour palette, typography, usage guidelines</div>
-          <div class="work-arrow">→</div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </div>
     </div>
 
-    <!-- CARD 4 — Print Design -->
-    <!-- Replace src with: assets/work-print.jpg -->
     <div class="work-card fade-up">
       <div class="work-card-inner">
         <div class="work-img-wrap">
@@ -697,13 +636,11 @@
           <div class="work-cat">Print Design</div>
           <div class="work-title">Event Collateral & Flyers</div>
           <div class="work-sub">Print materials for NACOS national events and university programmes</div>
-          <div class="work-arrow">→</div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </div>
     </div>
 
-    <!-- CARD 5 — UI Design -->
-    <!-- Replace src with: assets/work-ui.jpg -->
     <div class="work-card fade-up">
       <div class="work-card-inner">
         <div class="work-img-wrap">
@@ -713,13 +650,11 @@
           <div class="work-cat">UI Design</div>
           <div class="work-title">App Interface Design</div>
           <div class="work-sub">UI design for E-demy and e-commerce platforms — designed and built</div>
-          <div class="work-arrow">→</div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </div>
     </div>
 
-    <!-- CARD 6 — Motion / Banners -->
-    <!-- Replace src with: assets/work-motion.jpg -->
     <div class="work-card fade-up">
       <div class="work-card-inner">
         <div class="work-img-wrap">
@@ -729,7 +664,7 @@
           <div class="work-cat">Motion & Digital</div>
           <div class="work-title">Digital Banners & Ads</div>
           <div class="work-sub">Display advertising and animated digital banners for online campaigns</div>
-          <div class="work-arrow">→</div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </div>
     </div>
@@ -737,7 +672,8 @@
   </div>
 
   <div class="work-note fade-up">
-    <strong>📌 For More Sample Designs:</strong> They can be provided on request. <strong> Just Send Us an Email.</strong>
+    <i class="fa-solid fa-thumbtack"></i>
+    <span><strong>For More Sample Designs:</strong> They can be provided on request. <strong>Just Send Us an Email.</strong></span>
   </div>
 </section>
 
@@ -753,42 +689,42 @@
     <div class="services-grid">
       <div class="service-card fade-up">
         <div class="service-num">01</div>
-        <span class="service-icon">🎨</span>
+        <span class="service-icon"><i class="fa-solid fa-swatchbook"></i></span>
         <div class="service-name">Brand Identity Design</div>
         <p class="service-desc">Logo design, visual identity systems, brand guidelines, and colour/typography frameworks. I build brands that look consistent across every touchpoint — digital, print, and everywhere in between.</p>
         <div class="service-tools"><span class="tool-tag">Illustrator</span><span class="tool-tag">Figma</span><span class="tool-tag">Photoshop</span></div>
       </div>
       <div class="service-card fade-up">
         <div class="service-num">02</div>
-        <span class="service-icon">📱</span>
+        <span class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
         <div class="service-name">Social Media Creatives</div>
         <p class="service-desc">Posts, stories, reels thumbnails, and ad creatives designed to convert — not just look good. Backed by real fintech campaign experience at e-Barcs MFB serving Nigerian retail audiences.</p>
         <div class="service-tools"><span class="tool-tag">Canva Pro</span><span class="tool-tag">Photoshop</span><span class="tool-tag">Illustrator</span></div>
       </div>
       <div class="service-card fade-up">
         <div class="service-num">03</div>
-        <span class="service-icon">🖨️</span>
+        <span class="service-icon"><i class="fa-solid fa-file-image"></i></span>
         <div class="service-name">Print & Marketing Design</div>
         <p class="service-desc">Flyers, banners, brochures, business cards, event materials. Print-ready files with proper bleed, resolution, and colour profiles for Nigerian printers.</p>
         <div class="service-tools"><span class="tool-tag">InDesign</span><span class="tool-tag">Illustrator</span><span class="tool-tag">Photoshop</span></div>
       </div>
       <div class="service-card fade-up">
         <div class="service-num">04</div>
-        <span class="service-icon">💻</span>
+        <span class="service-icon"><i class="fa-solid fa-display"></i></span>
         <div class="service-name">UI & Web Design</div>
         <p class="service-desc">Interface design for websites and apps — with the advantage that I can actually build what I design. No lost-in-translation between design and development.</p>
         <div class="service-tools"><span class="tool-tag">Figma</span><span class="tool-tag">React</span><span class="tool-tag">Next.js</span></div>
       </div>
       <div class="service-card fade-up">
         <div class="service-num">05</div>
-        <span class="service-icon">🏦</span>
+        <span class="service-icon"><i class="fa-solid fa-building-columns"></i></span>
         <div class="service-name">Fintech Visual Design</div>
         <p class="service-desc">Design for financial products where trust is everything — infographics, product explainers, customer communications, and digital campaigns for banks, fintechs, and MFBs.</p>
         <div class="service-tools"><span class="tool-tag">Figma</span><span class="tool-tag">Illustrator</span><span class="tool-tag">Canva</span></div>
       </div>
       <div class="service-card fade-up">
         <div class="service-num">06</div>
-        <span class="service-icon">📹</span>
+        <span class="service-icon"><i class="fa-solid fa-film"></i></span>
         <div class="service-name">Motion & Video Graphics</div>
         <p class="service-desc">Animated social posts, logo animations, short-form video graphics and title cards. Ideal for brands that want to stand out on Instagram Reels, TikTok, and YouTube.</p>
         <div class="service-tools"><span class="tool-tag">After Effects</span><span class="tool-tag">Premiere</span><span class="tool-tag">Canva</span></div>
@@ -805,28 +741,28 @@
     <p class="contact-text">Available for full-time roles, freelance projects, and long-term brand partnerships across Nigeria and remotely.</p>
     <div class="contact-links">
       <a href="https://wa.me/2347016428462" class="contact-link">
-        <span class="contact-link-icon">📞</span>
+        <span class="contact-link-icon"><i class="fa-brands fa-whatsapp"></i></span>
         <span class="contact-link-text">+234 701 642 8462</span>
         <span class="contact-link-label">Whatsapp</span>
-        <span class="contact-link-arrow">→</span>
+        <span class="contact-link-arrow"><i class="fa-solid fa-arrow-right"></i></span>
       </a>
       <a href="mailto:adimchikrilz@gmail.com" class="contact-link">
-        <span class="contact-link-icon">✉️</span>
+        <span class="contact-link-icon"><i class="fa-solid fa-envelope"></i></span>
         <span class="contact-link-text">adimchikrilz@gmail.com</span>
         <span class="contact-link-label">Email</span>
-        <span class="contact-link-arrow">→</span>
+        <span class="contact-link-arrow"><i class="fa-solid fa-arrow-right"></i></span>
       </a>
       <a href="https://www.linkedin.com/in/adimchi-igwenagu" class="contact-link">
-        <span class="contact-link-icon">💼</span>
+        <span class="contact-link-icon"><i class="fa-brands fa-linkedin-in"></i></span>
         <span class="contact-link-text">linkedin.com/in/adimchi</span>
         <span class="contact-link-label">LinkedIn</span>
-        <span class="contact-link-arrow">→</span>
+        <span class="contact-link-arrow"><i class="fa-solid fa-arrow-right"></i></span>
       </a>
       <a href="https://new-portfolio-gm97.vercel.app" class="contact-link">
-        <span class="contact-link-icon">🖼️</span>
+        <span class="contact-link-icon"><i class="fa-solid fa-globe"></i></span>
         <span class="contact-link-text">My Web Developer Portfolio</span>
         <span class="contact-link-label">Portfolio</span>
-        <span class="contact-link-arrow">→</span>
+        <span class="contact-link-arrow"><i class="fa-solid fa-arrow-right"></i></span>
       </a>
     </div>
   </div>
@@ -859,14 +795,14 @@
         <label class="form-label">Tell me about the project</label>
         <textarea class="form-textarea" placeholder="What are you building? What do you need designed? Any deadline?"></textarea>
       </div>
-      <button class="form-submit">Send Message →</button>
+      <button class="form-submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="footer-logo">KRILZ.</div>
-  <div class="footer-text">© 2025 Adimchimnobi Igwenagu — Designed with <span>♥</span> in Nigeria</div>
+  <div class="footer-text">© 2025 Adimchimnobi Igwenagu — Designed with <span><i class="fa-solid fa-heart"></i></span> in Nigeria</div>
   <div class="footer-text">Abuja · Enugu · Remote</div>
 </footer>
 
