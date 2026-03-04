@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adimchi — Graphics Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --white: #F5F0E8;
+    --cream: #EDE8DB;
+    --accent: #FF4D1C;
+    --accent2: #FFD600;
+    --gray: #2A2A2A;
+    --mid: #888;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.12s ease, width 0.25s, height 0.25s, opacity 0.2s;
+    opacity: 0.6;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 48px;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: 0.08em;
+    color: var(--white); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    opacity: 0.7; transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 48px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: ''; width: 28px; height: 2px;
+    background: var(--accent); display: block;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.92; letter-spacing: 0.02em;
+    color: var(--white); margin-bottom: 32px;
+  }
+  .hero-name span { color: var(--accent); display: block; }
+  .hero-bio {
+    font-size: 0.95rem; line-height: 1.7;
+    color: var(--mid); max-width: 380px; margin-bottom: 48px;
+  }
+  .hero-bio strong { color: var(--white); font-weight: 500; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--white);
+    padding: 14px 32px; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent2); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1.5px solid rgba(245,240,232,0.3);
+    color: var(--white); padding: 14px 32px;
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+
+  /* HERO RIGHT — PROFILE IMAGE */
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-visual {
+    position: absolute; inset: 0;
+    background: var(--gray);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-grid-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,77,28,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,77,28,0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 1;
+  }
+
+  /* =============================================
+     HERO PROFILE IMAGE — replace src with your photo
+     e.g. src="assets/adimchi-hero.jpg"
+     ============================================= */
+  .hero-profile-img {
+    position: absolute; inset: 0;
+    z-index: 2;
+  }
+  .hero-profile-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  /* Gradient overlay so text/badge stays readable */
+  .hero-profile-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(10,10,10,0.35) 0%, transparent 40%),
+                linear-gradient(to top, rgba(10,10,10,0.5) 0%, transparent 40%);
+    z-index: 3;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 60px; right: 60px;
+    width: 130px; height: 130px;
+    border: 1.5px solid rgba(255,214,0,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: spin 20s linear infinite;
+    z-index: 10;
+  }
+  .hero-badge-text {
+    font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent2); text-align: center; line-height: 1.6;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 48px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.7rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--mid);
+  }
+  .scroll-line {
+    width: 40px; height: 1px; background: var(--mid);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleX(1); opacity: 0.4; }
+    50% { transform: scaleX(1.5); opacity: 1; }
+  }
+  .hero-stats {
+    position: absolute; top: 50%; right: 48px;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 32px;
+    z-index: 10;
+  }
+  .stat-item { text-align: right;}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--accent); line-height: 1; 
+    font-weight: 500;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--accent); padding: 16px 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.1em;
+    color: var(--black); padding: 0 32px;
+  }
+  .marquee-dot { color: var(--black); opacity: 0.4; padding: 0 8px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 120px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .about-label {
+    font-size: 0.7rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .about-label::before { content: '02'; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; opacity: 0.3; }
+  .about-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 0.95; margin-bottom: 32px; color: var(--white);
+  }
+  .about-heading em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .about-text { font-size: 0.95rem; line-height: 1.85; color: var(--mid); margin-bottom: 20px; }
+  .about-text strong { color: var(--white); font-weight: 500; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+  .skill-item { background: var(--gray); padding: 20px 24px; transition: background 0.2s; }
+  .skill-item:hover { background: #333; }
+  .skill-icon { font-size: 1.4rem; margin-bottom: 10px; }
+  .skill-name { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; color: var(--white); }
+  .skill-desc { font-size: 0.72rem; color: var(--mid); margin-top: 4px; line-height: 1.5; }
+
+  .about-right { position: relative; }
+  .about-image-frame {
+    aspect-ratio: 3/4;
+    position: relative; overflow: hidden;
+    background: var(--gray);
+  }
+
+  /* =============================================
+     ABOUT PROFILE IMAGE — replace src with your photo
+     e.g. src="assets/adimchi-about.jpg"
+     ============================================= */
+  .about-photo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .about-frame-border {
+    position: absolute;
+    top: 16px; right: -16px;
+    bottom: -16px; left: 16px;
+    border: 1.5px solid var(--accent);
+    z-index: -1;
+  }
+  .about-nysc-badge {
+    position: absolute; bottom: -20px; left: -20px;
+    background: var(--accent2); color: var(--black);
+    padding: 16px 20px; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.5;
+  }
+
+  /* WORK */
+  #work { padding: 120px 48px; max-width: 1400px; margin: 0 auto; }
+  .section-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px; gap: 32px;
+  }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: '03'; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; opacity: 0.3; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 0.95; color: var(--white);
+  }
+  .section-title em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+  }
+  .work-card {
+    position: relative; overflow: hidden;
+    cursor: none; background: var(--gray);
+  }
+  .work-card:nth-child(1) { grid-column: span 7; }
+  .work-card:nth-child(2) { grid-column: span 5; }
+  .work-card:nth-child(3) { grid-column: span 4; }
+  .work-card:nth-child(4) { grid-column: span 8; }
+  .work-card:nth-child(5) { grid-column: span 6; }
+  .work-card:nth-child(6) { grid-column: span 6; }
+
+  .work-card-inner {
+    aspect-ratio: 4/3;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .work-card:nth-child(1) .work-card-inner,
+  .work-card:nth-child(4) .work-card-inner { aspect-ratio: 16/9; }
+
+  /* =============================================
+     WORK CARD IMAGES — replace each src with your
+     design screenshots, e.g:
+     Card 1: src="assets/work-ebarcs.jpg"
+     Card 2: src="assets/work-social.jpg"
+     Card 3: src="assets/work-brand.jpg"
+     Card 4: src="assets/work-print.jpg"
+     Card 5: src="assets/work-ui.jpg"
+     Card 6: src="assets/work-motion.jpg"
+     ============================================= */
+  .work-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .work-card:hover .work-img { transform: scale(1.06); }
+
+  /* Fallback tinted background shown when no image is set */
+  .work-img-wrap {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+  .work-img-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    z-index: 0;
+  }
+  .work-card:nth-child(1) .work-img-wrap::before { background: linear-gradient(135deg, #1a0a0a 0%, #4a1500 50%, #FF4D1C22 100%); }
+  .work-card:nth-child(2) .work-img-wrap::before { background: linear-gradient(135deg, #0a0a1a 0%, #001540 50%, #1B4FD822 100%); }
+  .work-card:nth-child(3) .work-img-wrap::before { background: linear-gradient(135deg, #0a1a0a 0%, #004020 50%, #00D68F22 100%); }
+  .work-card:nth-child(4) .work-img-wrap::before { background: linear-gradient(135deg, #1a1a0a 0%, #2a2000 50%, #FFD60022 100%); }
+  .work-card:nth-child(5) .work-img-wrap::before { background: linear-gradient(135deg, #1a0a1a 0%, #300040 50%, #9B1DCA22 100%); }
+  .work-card:nth-child(6) .work-img-wrap::before { background: linear-gradient(135deg, #0a1a1a 0%, #001a30 50%, #00B4D822 100%); }
+
+  /* Overlay on hover */
+  .work-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,10,10,0.82);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px; opacity: 0;
+    transition: opacity 0.3s; z-index: 4;
+  }
+  .work-card:hover .work-overlay { opacity: 1; }
+  .work-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .work-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em; color: var(--white); line-height: 1.1; margin-bottom: 6px; }
+  .work-sub { font-size: 0.75rem; color: var(--mid); line-height: 1.5; }
+  .work-arrow {
+    position: absolute; top: 24px; right: 24px;
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; transition: background 0.2s, border-color 0.2s;
+  }
+  .work-card:hover .work-arrow { background: var(--accent); border-color: var(--accent); }
+
+  .work-note {
+    margin-top: 32px; padding: 20px 28px;
+    border-left: 2px solid var(--accent);
+    background: rgba(255,77,28,0.06);
+    font-size: 0.8rem; color: var(--mid); line-height: 1.7;
+  }
+  .work-note strong { color: var(--white); }
+
+  /* SERVICES */
+  #services { padding: 120px 48px; background: var(--cream); color: var(--black); }
+  .services-inner { max-width: 1400px; margin: 0 auto; }
+  .services-inner .section-label { color: var(--accent); }
+  .services-inner .section-title { color: var(--black); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 64px; }
+  .service-card {
+    background: white; padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+    border-top: 3px solid transparent;
+  }
+  .service-card:hover { transform: translateY(-4px); border-top-color: var(--accent); }
+  .service-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(10,10,10,0.06); position: absolute; top: 16px; right: 24px; line-height: 1; }
+  .service-icon { font-size: 2rem; margin-bottom: 24px; display: block; }
+  .service-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; color: var(--black); margin-bottom: 12px; line-height: 1; }
+  .service-desc { font-size: 0.85rem; line-height: 1.75; color: #555; margin-bottom: 28px; }
+  .service-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; background: #f0ede6; color: #555; }
+
+  /* CONTACT */
+  #contact { padding: 120px 48px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .contact-label::before { content: '05'; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; opacity: 0.3; }
+  .contact-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 0.95; margin-bottom: 28px; }
+  .contact-heading em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .contact-text { font-size: 0.9rem; line-height: 1.8; color: var(--mid); margin-bottom: 40px; }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link { display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.08); transition: border-color 0.2s, background 0.2s; color: var(--white); }
+  .contact-link:hover { border-color: var(--accent); background: rgba(255,77,28,0.05); }
+  .contact-link-icon { font-size: 1.1rem; width: 24px; text-align: center; }
+  .contact-link-text { font-size: 0.85rem; color: var(--mid); flex: 1; }
+  .contact-link-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .contact-link-arrow { font-size: 0.8rem; opacity: 0.4; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
+  .form-input, .form-textarea, .form-select { background: var(--gray); border: 1px solid rgba(255,255,255,0.08); color: var(--white); padding: 14px 18px; font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.2s; width: 100%; -webkit-appearance: none; }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent); }
+  .form-textarea { resize: none; height: 130px; }
+  .form-select option { background: var(--gray); }
+  .form-submit { background: var(--accent); color: var(--white); border: none; padding: 16px 40px; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: none; transition: transform 0.2s, box-shadow 0.2s; align-self: flex-start; }
+  .form-submit:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent2); }
+
+  footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 32px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.08em; color: var(--white); }
+  .footer-text { font-size: 0.72rem; color: var(--mid); letter-spacing: 0.08em; }
+  .footer-text span { color: var(--accent); }
+
+  .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 60vw; }
+    .hero-stats { display: none; }
+    #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    .about-right { order: -1; }
+    #work { padding: 80px 24px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-card { grid-column: span 1 !important; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+    #services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">KRILZ.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Graphics Designer & Visual Creator</div>
+    <h1 class="hero-name">
+      ADIM<span>CHI.</span>
+    </h1>
+    <p class="hero-bio">
+      I design <strong>brands that speak</strong> before words do. From fintech identity systems to social media campaigns — I craft visuals that people remember, trust, and act on.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">See My Work →</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+    <div class="hero-scroll">
+      <span class="scroll-line"></span>
+      Scroll to explore
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-grid-pattern"></div>
+
+      <!--
+        =============================================
+        HERO PHOTO — YOUR MAIN PORTRAIT
+        Replace the src below with your image path.
+        Best size: tall portrait, at least 800×1000px
+        Example: src="assets/adimchi-hero.jpg"
+        =============================================
+      -->
+      <div class="hero-profile-img">
+        <img src="assets/img.png" alt="Adimchi — Graphics Designer" />
+      </div>
+
+      <div class="hero-badge">
+        <div class="hero-badge-text">Available<br>for work<br>· Nigeria ·</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">20<span>+</span></div>
+        <div class="stat-label">Projects Done</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2<span>:1</span></div>
+        <div class="stat-label">BSc Computer Science</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Social Media Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Marketing Creatives</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Fintech Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Print & Digital</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Visual Strategy</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Social Media Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Marketing Creatives</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Fintech Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Print & Digital</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Visual Strategy</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left fade-up">
+    <div class="about-label">About Me</div>
+    <h2 class="about-heading">Design that<br>moves <em>people.</em></h2>
+    <p class="about-text">
+      I'm Adimchimnobi — a <strong>graphics designer and full-stack developer</strong> based in Nigeria. I spent my NYSC year at <strong>e-Barcs Microfinance Bank</strong>, designing digital campaigns and customer-facing materials for a financial institution that millions of Nigerians trust.
+    </p>
+    <p class="about-text">
+      That experience taught me something most designers miss: <strong>design in financial services isn't decoration — it's communication.</strong> Every visual has to earn trust instantly.
+    </p>
+    <p class="about-text">
+      I hold a <strong>B.Sc. in Computer Science (2:1)</strong> from Coal City University, which means I don't just design — I understand the systems my designs live in.
+    </p>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Brand Identity</div>
+        <div class="skill-desc">Logos, systems, guidelines that scale</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">Social Media</div>
+        <div class="skill-desc">Creatives that stop the scroll</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🖨️</div>
+        <div class="skill-name">Print Design</div>
+        <div class="skill-desc">Flyers, banners, marketing collateral</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">UI / Web</div>
+        <div class="skill-desc">Interfaces with real dev understanding</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right fade-up">
+    <div class="about-image-frame">
+      <!--
+        =============================================
+        ABOUT PHOTO — YOUR PORTRAIT
+        Replace the src below with your image path.
+        Best size: portrait, at least 600×800px
+        Example: src="assets/adimchi-about.jpg"
+        =============================================
+      -->
+      <img
+        class="about-photo"
+        src="assets/lgs.jpg"
+        alt="Adimchi Igwenagu — Graphics Designer"
+      />
+
+      <!-- <div class="about-nysc-badge">
+        NYSC<br>e-Barcs MFB<br>2024–2025
+      </div> -->
+    </div>
+    <div class="about-frame-border"></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">What I've<br><em>created.</em></h2>
+    </div>
+    <p style="font-size:0.85rem; color:var(--mid); max-width:320px; line-height:1.7;">
+      A selection of design work across fintech, brand identity, digital marketing, and social campaigns.
+      <br><span style="color:var(--accent); font-size:0.75rem;">Hover each card to explore.</span>
+    </p>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- CARD 1 — e-Barcs Campaign -->
+    <!-- Replace src with: assets/work-ebarcs.jpg -->
+    <div class="work-card fade-up">
+      <div class="work-card-inner">
+        <div class="work-img-wrap">
+          <img class="work-img" src="assets/Happy New Week!v (39).png" alt="e-Barcs MFB Campaign" />
+        </div>
+        <div class="work-overlay">
+          <div class="work-cat">Fintech · Brand</div>
+          <div class="work-title">e-Barcs MFB Campaign</div>
+          <div class="work-sub">Digital marketing creatives & customer-facing materials for a microfinance bank</div>
+          <div class="work-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 — Social Campaign -->
+    <!-- Replace src with: assets/work-social.jpg -->
+    <div class="work-card fade-up">
+      <div class="work-card-inner">
+        <div class="work-img-wrap">
+          <img class="work-img" src="assets/Happy New Week!v (9).png" alt="Social Campaign Series" />
+        </div>
+        <div class="work-overlay">
+          <div class="work-cat">Social Media</div>
+          <div class="work-title">Social Campaign Series</div>
+          <div class="work-sub">Scroll-stopping Instagram & Facebook creatives for product launches</div>
+          <div class="work-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 — Brand Identity -->
+    <!-- Replace src with: assets/work-brand.jpg -->
+    <div class="work-card fade-up">
+      <div class="work-card-inner">
+        <div class="work-img-wrap">
+          <img class="work-img" src="assets/Happy New Week!v (1).png" alt="Logo & Brand System" />
+        </div>
+        <div class="work-overlay">
+          <div class="work-cat">Brand Identity</div>
+          <div class="work-title">Logo & Brand System</div>
+          <div class="work-sub">Full identity with logo, colour palette, typography, usage guidelines</div>
+          <div class="work-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 — Print Design -->
+    <!-- Replace src with: assets/work-print.jpg -->
+    <div class="work-card fade-up">
+      <div class="work-card-inner">
+        <div class="work-img-wrap">
+          <img class="work-img" src="assets/Grey Hello Monday Instagram Post (7).png" alt="Event Collateral & Flyers" />
+        </div>
+        <div class="work-overlay">
+          <div class="work-cat">Print Design</div>
+          <div class="work-title">Event Collateral & Flyers</div>
+          <div class="work-sub">Print materials for NACOS national events and university programmes</div>
+          <div class="work-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 — UI Design -->
+    <!-- Replace src with: assets/work-ui.jpg -->
+    <div class="work-card fade-up">
+      <div class="work-card-inner">
+        <div class="work-img-wrap">
+          <img class="work-img" src="assets/Grey Hello Monday Instagram Post (9).png" alt="App Interface Design" />
+        </div>
+        <div class="work-overlay">
+          <div class="work-cat">UI Design</div>
+          <div class="work-title">App Interface Design</div>
+          <div class="work-sub">UI design for E-demy and e-commerce platforms — designed and built</div>
+          <div class="work-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6 — Motion / Banners -->
+    <!-- Replace src with: assets/work-motion.jpg -->
+    <div class="work-card fade-up">
+      <div class="work-card-inner">
+        <div class="work-img-wrap">
+          <img class="work-img" src="assets/Grey Hello Monday Instagram Post (14).png" alt="Digital Banners & Ads" />
+        </div>
+        <div class="work-overlay">
+          <div class="work-cat">Motion & Digital</div>
+          <div class="work-title">Digital Banners & Ads</div>
+          <div class="work-sub">Display advertising and animated digital banners for online campaigns</div>
+          <div class="work-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="work-note fade-up">
+    <strong>📌 For More Sample Designs:</strong> They can be provided on request. <strong> Just Send Us an Email.</strong>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="section-header fade-up">
+      <div>
+        <div class="section-label" style="color:var(--accent);">What I Offer</div>
+        <h2 class="section-title" style="color:var(--black);">Services &<br><em>specialities.</em></h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-num">01</div>
+        <span class="service-icon">🎨</span>
+        <div class="service-name">Brand Identity Design</div>
+        <p class="service-desc">Logo design, visual identity systems, brand guidelines, and colour/typography frameworks. I build brands that look consistent across every touchpoint — digital, print, and everywhere in between.</p>
+        <div class="service-tools"><span class="tool-tag">Illustrator</span><span class="tool-tag">Figma</span><span class="tool-tag">Photoshop</span></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">02</div>
+        <span class="service-icon">📱</span>
+        <div class="service-name">Social Media Creatives</div>
+        <p class="service-desc">Posts, stories, reels thumbnails, and ad creatives designed to convert — not just look good. Backed by real fintech campaign experience at e-Barcs MFB serving Nigerian retail audiences.</p>
+        <div class="service-tools"><span class="tool-tag">Canva Pro</span><span class="tool-tag">Photoshop</span><span class="tool-tag">Illustrator</span></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">03</div>
+        <span class="service-icon">🖨️</span>
+        <div class="service-name">Print & Marketing Design</div>
+        <p class="service-desc">Flyers, banners, brochures, business cards, event materials. Print-ready files with proper bleed, resolution, and colour profiles for Nigerian printers.</p>
+        <div class="service-tools"><span class="tool-tag">InDesign</span><span class="tool-tag">Illustrator</span><span class="tool-tag">Photoshop</span></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">04</div>
+        <span class="service-icon">💻</span>
+        <div class="service-name">UI & Web Design</div>
+        <p class="service-desc">Interface design for websites and apps — with the advantage that I can actually build what I design. No lost-in-translation between design and development.</p>
+        <div class="service-tools"><span class="tool-tag">Figma</span><span class="tool-tag">React</span><span class="tool-tag">Next.js</span></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">05</div>
+        <span class="service-icon">🏦</span>
+        <div class="service-name">Fintech Visual Design</div>
+        <p class="service-desc">Design for financial products where trust is everything — infographics, product explainers, customer communications, and digital campaigns for banks, fintechs, and MFBs.</p>
+        <div class="service-tools"><span class="tool-tag">Figma</span><span class="tool-tag">Illustrator</span><span class="tool-tag">Canva</span></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">06</div>
+        <span class="service-icon">📹</span>
+        <div class="service-name">Motion & Video Graphics</div>
+        <p class="service-desc">Animated social posts, logo animations, short-form video graphics and title cards. Ideal for brands that want to stand out on Instagram Reels, TikTok, and YouTube.</p>
+        <div class="service-tools"><span class="tool-tag">After Effects</span><span class="tool-tag">Premiere</span><span class="tool-tag">Canva</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up">
+    <div class="contact-label">Get In Touch</div>
+    <h2 class="contact-heading">Let's build<br>something <em>great.</em></h2>
+    <p class="contact-text">Available for full-time roles, freelance projects, and long-term brand partnerships across Nigeria and remotely.</p>
+    <div class="contact-links">
+      <a href="https://wa.me/2347016428462" class="contact-link">
+        <span class="contact-link-icon">📞</span>
+        <span class="contact-link-text">+234 701 642 8462</span>
+        <span class="contact-link-label">Whatsapp</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="mailto:adimchikrilz@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉️</span>
+        <span class="contact-link-text">adimchikrilz@gmail.com</span>
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/adimchi-igwenagu" class="contact-link">
+        <span class="contact-link-icon">💼</span>
+        <span class="contact-link-text">linkedin.com/in/adimchi</span>
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://new-portfolio-gm97.vercel.app" class="contact-link">
+        <span class="contact-link-icon">🖼️</span>
+        <span class="contact-link-text">My Web Developer Portfolio</span>
+        <span class="contact-link-label">Portfolio</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="fade-up">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="e.g. Tobenna">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type of Work</label>
+        <select class="form-select">
+          <option value="" disabled selected>Select a service</option>
+          <option>Brand Identity Design</option>
+          <option>Social Media Creatives</option>
+          <option>Print & Marketing Design</option>
+          <option>UI & Web Design</option>
+          <option>Fintech Visual Design</option>
+          <option>Motion & Video Graphics</option>
+          <option>Full-time Role</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell me about the project</label>
+        <textarea class="form-textarea" placeholder="What are you building? What do you need designed? Any deadline?"></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">KRILZ.</div>
+  <div class="footer-text">© 2025 Adimchimnobi Igwenagu — Designed with <span>♥</span> in Nigeria</div>
+  <div class="footer-text">Abuja · Enugu · Remote</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .work-card, .service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '56px'; ring.style.height = '56px'; ring.style.opacity = '1';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6';
+    });
+  });
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+  document.querySelectorAll('#hero .fade-up, nav').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+</script>
+</body>
+</html>
